@@ -25,7 +25,7 @@ $$
 
 One concern is that researchers don't know if a special waveform is *required* to stimulate tissue, muscles, or blood flow. [A study that used both fake and real PEMF therapy](https://pmc.ncbi.nlm.nih.gov/articles/PMC2670735/#ack1) showed that using low-frequency magnetic fields on patients with musculoskeletal chronic pain yielded results indicating a slight healing effect.
 
-The BEMER group specifies on their website that the device runs at ~30Hz with variable intensities. From what we've determined, the frequency and intensity of the magnetic field both matter, **but not significantly enough** to determine a special "biometric" waveform. For that reason, we designed a variable-frequency exponentially-growing waveform for OpenPEMF:
+The BEMER group specifies on their website that the device runs at ~30Hz with variable intensities. From what I've determined, the frequency and intensity of the magnetic field both matter, **but not significantly enough** to determine a special "biometric" waveform. For that reason, I designed a variable-frequency exponentially-growing waveform for OpenPEMF:
 
 $$
 I_{TMC}(t) =
@@ -51,7 +51,7 @@ The firmware also allows the session frequency to be changed. Users can pick bet
 
 As a first statement: The OpenPEMF unit and other PEMF devices do **NOT** generate ionizing radiation. OpenPEMF operates at a frequency in the radio wave spectrum, and is technically considered low to ultra-low frequency.
 
-As a second statement: The OpenPEMF firmware is written with many important design choices. You can read [our official guide](https://github.com/Hydle-Research-Group/media/blob/main/standards/software.md) for writing safety-critical software, or look at the architecture below: 
+As a second statement: The OpenPEMF firmware is written with many important design choices. You can read [the official guide](https://github.com/ktechhydle/media/blob/main/standards/software.md) for writing safety-critical software, or look at the architecture below: 
 
 ![OpenPEMF Firmware Architecture](assets/schematics/firmware.png)
 
