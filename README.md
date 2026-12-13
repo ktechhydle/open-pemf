@@ -27,21 +27,21 @@ $$
 
 One concern is that researchers don't know if a special waveform is *required* to stimulate tissue, muscles, or blood flow. [A study that used both fake and real PEMF therapy](https://pmc.ncbi.nlm.nih.gov/articles/PMC2670735/#ack1) showed that using low-frequency magnetic fields on patients with musculoskeletal chronic pain yielded results indicating only a slight healing effect.
 
-The BEMER group specifies on their website that the device runs at ~30Hz with variable intensities. From what I've determined, the frequency and intensity of the magnetic field both matter, **but not significantly enough** to determine a special "biometric" waveform. For that reason, I designed a variable-frequency exponentially-growing waveform for OpenPEMF:
+The BEMER group specifies on their website that the device runs at ~30Hz with variable intensities. From what I've determined, the frequency and intensity of the magnetic field both matter, **but not significantly enough** to determine a special "biometric" waveform. For that reason, an exponential "ideal" current function was designed for the TMC2209:
 
 $$
-I_{TMC}(t) =
+f(t) =
 \begin{cases}
-32 \cdot \sin(ft), & t < 4 \\
-\dfrac{32}{t - 3} \cdot \sin(ft), & t \leq 20
+32, & t < 4 \\
+\dfrac{32}{t - 3}, & t \leq 20
 \end{cases}
 $$
 
-*Where `t` is time in minutes (counted down by the device) and `f` is the frequency in Hertz.* 
+*Where `t` is time in minutes* 
 
 The reason it grows backwards is because the device always counts down from 20 minutes, and is shifted depending on the duration of the session.
 
-Since the TMC2209 already generates the sine wave, a micro controller (Raspberry Pi Pico) can send specified frequency pulses to the STEP pin, and configure the driver's current with time via UART communication. 
+Since the TMC2209 already generates the sine wave, a micro controller (Raspberry Pi Pico) can send specified frequency pulses to the STEP pin, and configure the driver's current with time via UART communication (closely modeling `f(t)`) 
 
 The OpenPEMF firmware is designed to have 3 levels a user can "session" with. All levels use the same waveform, meaning the only thing that changes is the time.
 
