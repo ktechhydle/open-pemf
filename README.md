@@ -17,13 +17,15 @@ At its core, OpenPEMF uses a coil of wire and a pulse generator. This setup crea
 
 The pulse generator we chose is a repurposed [TMC2209 stepper motor driver](https://global.bttwiki.com/TMC2209.html). The TMC2209 outputs two sinusoidal-like waves (two phases), with one phase offset by 90° depending on the configuration. The actual "treatment applicator" is a handheld plastic assembly. Inside are the two phases of wire, wound in a coil with a diameter of 10cm.
 
-The BEMER Group [describes using a special waveform](https://patents.google.com/patent/US8808159B2/en) for stimulating "autoregulatory mechanisms in the organism". This requires modifying the strength of the magnetic field, which is dependent on current and the number of turns per unit length:
+The BEMER Group [describes using a special waveform](https://patents.google.com/patent/US8808159B2/en) for stimulating "autoregulatory mechanisms in the organism". This requires modifying the strength of the magnetic field, which is directly dependent on current.
 
 $$
 B = \mu_0 n I
 $$
 
-One concern is that researchers don't know if a special waveform is *required* to stimulate tissue, muscles, or blood flow. [A study that used both fake and real PEMF therapy](https://pmc.ncbi.nlm.nih.gov/articles/PMC2670735/#ack1) showed that using low-frequency magnetic fields on patients with musculoskeletal chronic pain yielded results indicating a slight healing effect.
+*One of the many equations for field strength, all requiring `I` (current)*
+
+One concern is that researchers don't know if a special waveform is *required* to stimulate tissue, muscles, or blood flow. [A study that used both fake and real PEMF therapy](https://pmc.ncbi.nlm.nih.gov/articles/PMC2670735/#ack1) showed that using low-frequency magnetic fields on patients with musculoskeletal chronic pain yielded results indicating only a slight healing effect.
 
 The BEMER group specifies on their website that the device runs at ~30Hz with variable intensities. From what I've determined, the frequency and intensity of the magnetic field both matter, **but not significantly enough** to determine a special "biometric" waveform. For that reason, I designed a variable-frequency exponentially-growing waveform for OpenPEMF:
 
@@ -37,7 +39,9 @@ $$
 
 *Where `t` is time in minutes (counted down by the device) and `f` is the frequency in Hertz.* 
 
-Since the TMC2209 already generates the sine wave, a micro controller (Raspberry Pi Pico) can send user-defined pulses to the STEP pin, and configure the driver's current with time via UART communication. 
+The reason it grows backwards is because the device always counts down from 20 minutes, and is shifted depending on the duration of the session.
+
+Since the TMC2209 already generates the sine wave, a micro controller (Raspberry Pi Pico) can send specified frequency pulses to the STEP pin, and configure the driver's current with time via UART communication. 
 
 The OpenPEMF firmware is designed to have 3 levels a user can "session" with. All levels use the same waveform, meaning the only thing that changes is the time.
 
